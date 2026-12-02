@@ -1,0 +1,28 @@
+Usuarios (id_usuario, nombre, apellidos, email, password, dni, fecha_nacimiento, telefono, ciudad, sexo, rol, num_socio, imagen_perfil, fecha_alta, activo, sancionado_hasta)
+PK (id_usuario)
+
+Categorias (id_categoria, nombre, descripcion, icono)
+PK (id_categoria)
+
+Libros (id_libro, isbn, titulo, autores, editorial, anio_publicacion, idioma, num_paginas, sinopsis, portada, novedad, valoracion_media, id_categoria)
+PK (id_libro)
+VNN (id_categoria)
+FK (id_categoria) --> Categorias
+
+Ejemplares (codigo, estado, ubicacion, id_libro)
+PK (codigo)
+VNN (id_libro)
+FK (id_libro) --> Libros
+
+Prestamos (id_prestamo, id_usuario, id_bibliotecario, codigo_ejemplar, fecha_solicitud, fecha_prestamo, fecha_devolucion_prevista, fecha_devolucion_real, renovaciones, estado)
+PK (id_prestamo)
+VNN (id_usuario, codigo_ejemplar)
+FK (id_usuario) --> Usuarios
+FK (id_bibliotecario) --> Usuarios
+FK (codigo_ejemplar) --> Ejemplares
+
+Resenas (id_resena, id_usuario, id_libro, puntuacion, comentario, fecha, visible)
+PK (id_resena)
+VNN (id_usuario, id_libro)
+FK (id_usuario) --> Usuarios
+FK (id_libro) --> Libros
