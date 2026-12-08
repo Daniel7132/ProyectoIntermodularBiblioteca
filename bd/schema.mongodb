@@ -107,7 +107,7 @@ db.createCollection("prestamos", {
       properties: {
         _id: {bsonType: "int"},
         id_usuario: {bsonType: "int"},
-        id_bibliotecario: {bsonType: "int"},
+        id_bibliotecario: {bsonType: ["int", "null"]},
         id_libro: {bsonType: "int"},
         codigo_ejemplar: {bsonType: "string", minLength: 1},
         fecha_solicitud: {bsonType: ["date", "null"]},
