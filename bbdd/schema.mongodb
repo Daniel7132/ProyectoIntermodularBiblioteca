@@ -1,0 +1,159 @@
+use biblioteca
+
+// Usuarios
+db.createCollection("usuarios", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "nombre", "apellidos", "email", "password",
+        "dni", "fecha_nacimiento", "telefono", "ciudad",
+        "sexo", "rol", "num_socio", "imagen_perfil",
+        "fecha_alta", "activo", "sancionado_hasta"
+      ],
+      properties: {
+        _id: {bsonType: "int"},
+        nombre: {bsonType: "string", minLength: 1},
+        apellidos: {bsonType: "string", minLength: 1},
+        email: {bsonType: "string", pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"},
+        password: {bsonType: "string", minLength: 1},
+        dni: {bsonType: "string", pattern: "^[0-9]{8}[A-Z]$"},
+        fecha_nacimiento: {bsonType: "date"},
+        telefono: {bsonType: "string", minLength: 1},
+        ciudad: {bsonType: "string", minLength: 1},
+        sexo: {bsonType: "string", minLength: 1},
+        rol: {enum: ["admin", "bibliotecario", "socio"]},
+        num_socio: {bsonType: ["string", "null"], minLength: 1},
+        imagen_perfil: {bsonType: ["string", "null"]},
+        fecha_alta: {bsonType: "date"},
+        activo: {bsonType: "bool"},
+        sancionado_hasta: {bsonType: ["date", "null"]}
+      }
+    }
+  }
+})
+
+// Categorias
+db.createCollection("categorias", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "nombre", "descripcion", "icono"
+      ],
+      properties: {
+        _id: {bsonType: "int"},
+        nombre: {bsonType: "string", minLength: 1},
+        descripcion: {bsonType: "string", minLength: 1},
+        icono: {bsonType: "string", minLength: 1}
+      }
+    }
+  }
+})
+
+// Libros
+db.createCollection("libros", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "isbn", "titulo", "autores", "editorial",
+        "anio_publicacion", "id_categoria", "idioma", "num_paginas",
+        "sinopsis", "portada", "novedad", "valoracion_media",
+        "ejemplares"
+      ],
+      properties: {
+        _id: {bsonType: "int"},
+        isbn: {bsonType: "string", pattern: "^([0-9]{10}|[0-9]{13})$"},
+        titulo: {bsonType: "string", minLength: 1},
+        autores: {bsonType: "array", minItems: 1, items: {bsonType: "string", minLength: 1}},
+        editorial: {bsonType: "string", minLength: 1},
+        anio_publicacion: {bsonType: "int", minimum: 1},
+        id_categoria: {bsonType: "int"},
+        idioma: {bsonType: "string", minLength: 1},
+        num_paginas: {bsonType: "int", minimum: 1},
+        sinopsis: {bsonType: "string", minLength: 1},
+        portada: {bsonType: ["string", "null"]},
+        novedad: {bsonType: "bool"},
+        valoracion_media: {bsonType: "number", minimum: 0, maximum: 5},
+        ejemplares: {
+          bsonType: "array",
+          minItems: 1,
+          items: {
+            bsonType: "object",
+            required: ["codigo", "estado", "ubicacion"],
+            properties: {
+              codigo: { bsonType: "string" },
+              estado: { enum: ["disponible", "reservado", "prestado", "deteriorado", "baja"] },
+              ubicacion: { bsonType: "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+})
+
+// Prestamos
+db.createCollection("prestamos", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "id_usuario", "id_bibliotecario", "id_libro", "codigo_ejemplar",
+        "fecha_solicitud", "fecha_prestamo", "fecha_devolucion_prevista", "fecha_devolucion_real",
+        "renovaciones", "estado"
+      ],
+      properties: {
+        _id: {bsonType: "int"},
+        id_usuario: {bsonType: "int"},
+        id_bibliotecario: {bsonType: "int"},
+        id_libro: {bsonType: "int"},
+        codigo_ejemplar: {bsonType: "string", minLength: 1},
+        fecha_solicitud: {bsonType: ["date", "null"]},
+        fecha_prestamo: {bsonType: ["date", "null"]},
+        fecha_devolucion_prevista: {bsonType: ["date", "null"]},
+        fecha_devolucion_real: {bsonType: ["date", "null"]},
+        renovaciones: {bsonType: "int", minimum: 0},
+        estado: {enum: ["solicitado", "activo", "devuelto", "retrasado", "cancelado"]}
+      }
+    }
+  }
+})
+
+// Resenas
+db.createCollection("resenas", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: [
+        "id_usuario", "id_libro", "puntuacion", "comentario",
+        "fecha", "visible"
+      ],
+      properties: {
+        _id: {bsonType: "int"},
+        id_usuario: {bsonType: "int"},
+        id_libro: {bsonType: "int"},
+        puntuacion: {bsonType: "int", minimum: 1, maximum: 5},
+        comentario: {bsonType: "string"},
+        fecha: {bsonType: "date"},
+        visible: {bsonType: "bool"}
+      }
+    }
+  }
+})
+
+// Cada indice impide repetirvalor
+db.usuarios.createIndex({ email: 1 }, { unique: true })
+db.usuarios.createIndex({ dni: 1 }, { unique: true })
+
+db.usuarios.createIndex(
+  { num_socio: 1 },
+  { unique: true, partialFilterExpression: { num_socio: { $type: "string" } } }
+)
+
+db.libros.createIndex({ isbn: 1 }, { unique: true })
+db.libros.createIndex({ "ejemplares.codigo": 1 }, { unique: true })
+
+// Un socio solo puede escribir una reseña por libro.
+db.resenas.createIndex({ id_usuario: 1, id_libro: 1 }, { unique: true })

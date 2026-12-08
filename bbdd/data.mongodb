@@ -1,0 +1,173 @@
+use biblioteca
+
+// usuarios
+db.usuarios.insertMany([
+  {
+    _id: 1,
+    nombre: "Juan Francisco",
+    apellidos: "Moñino Termenón",
+    email: "juan.francisco@example.com",
+    password: "$2b$12$N9qo8uLOickgx2ZMRZoMyedZ/HNZAn4OMivt87ixrAuhID822OGCW",
+    dni: "00000000T",
+    fecha_nacimiento: ISODate("1998-01-01T00:00:00.000Z"),
+    telefono: "600000001",
+    ciudad: "Calpe",
+    sexo: "sin especificar",
+    rol: "admin",
+    num_socio: null,
+    imagen_perfil: null,
+    fecha_alta: ISODate("2026-10-09T10:00:00.000Z"),
+    activo: true,
+    sancionado_hasta: null
+  },
+  {
+    _id: 2,
+    nombre: "Daniel",
+    apellidos: "Llorens Parejo",
+    email: "daniel@example.com",
+    password: "$2b$12$N9qo8uLOickgx2ZMRZoMyedZ/HNZAn4OMivt87ixrAuhID822OGCW",
+    dni: "00000001R",
+    fecha_nacimiento: ISODate("1999-01-01T00:00:00.000Z"),
+    telefono: "600000002",
+    ciudad: "Calpe",
+    sexo: "sin especificar",
+    rol: "bibliotecario",
+    num_socio: null,
+    imagen_perfil: null,
+    fecha_alta: ISODate("2026-10-09T10:00:00.000Z"),
+    activo: true,
+    sancionado_hasta: null
+  },
+  {
+    _id: 3,
+    nombre: "Yon",
+    apellidos: "Lopez Guitierrez",
+    email: "yon@example.com",
+    password: "$2b$12$N9qo8uLOickgx2ZMRZoMyedZ/HNZAn4OMivt87ixrAuhID822OGCW",
+    dni: "00000002W",
+    fecha_nacimiento: ISODate("2000-01-01T00:00:00.000Z"),
+    telefono: "600000003",
+    ciudad: "Calpe",
+    sexo: "sin especificar",
+    rol: "socio",
+    num_socio: "S001",
+    imagen_perfil: null,
+    fecha_alta: ISODate("2026-10-09T10:00:00.000Z"),
+    activo: true,
+    sancionado_hasta: null
+  }
+])
+
+// categorias
+db.categorias.insertMany([
+  {
+    _id: 10,
+    nombre: "Clásicos",
+    descripcion: "Obras clásicas de la literatura",
+    icono: "menu_book"
+  },
+  {
+    _id: 11,
+    nombre: "Fantasía",
+    descripcion: "Novelas de fantasía y aventuras",
+    icono: "auto_stories"
+  }
+])
+
+// libros
+db.libros.insertMany([
+  {
+    _id: 20,
+    isbn: "9788420412146",
+    titulo: "Don Quijote de la Mancha",
+    autores: ["Miguel de Cervantes"],
+    editorial: "Edición de ejemplo",
+    anio_publicacion: 2004,
+    id_categoria: 10,
+    idioma: "es",
+    num_paginas: 1249,
+    sinopsis: "Las aventuras de Don Quijote y Sancho Panza.",
+    portada: null,
+    novedad: false,
+    valoracion_media: 5,
+    ejemplares: [
+      {codigo: "E001", estado: "disponible", ubicacion: "A1"},
+      {codigo: "E002", estado: "reservado", ubicacion: "A1"}
+    ]
+  },
+  {
+    _id: 21,
+    isbn: "9788445000656",
+    titulo: "El hobbit",
+    autores: ["J. R. R. Tolkien"],
+    editorial: "Edición de ejemplo",
+    anio_publicacion: 2012,
+    id_categoria: 11,
+    idioma: "es",
+    num_paginas: 288,
+    sinopsis: "Bilbo Bolsón acompaña a un grupo de enanos en una aventura.",
+    portada: null,
+    novedad: true,
+    valoracion_media: 0,
+    ejemplares: [
+      {codigo: "E003", estado: "prestado", ubicacion: "B1"},
+      {codigo: "E004", estado: "disponible", ubicacion: "B1"}
+    ]
+  }
+])
+
+// prestamos
+db.prestamos.insertMany([
+  {
+    _id: 30,
+    id_usuario: 3,
+    id_bibliotecario: 2,
+    id_libro: 20,
+    codigo_ejemplar: "E001",
+    fecha_solicitud: ISODate("2026-11-07T10:00:00.000Z"),
+    fecha_prestamo: ISODate("2026-11-08T10:00:00.000Z"),
+    fecha_devolucion_prevista: ISODate("2026-11-23T10:00:00.000Z"),
+    fecha_devolucion_real: ISODate("2026-11-22T10:00:00.000Z"),
+    renovaciones: 0,
+    estado: "devuelto"
+  },
+  {
+    _id: 31,
+    id_usuario: 3,
+    id_bibliotecario: null,
+    id_libro: 20,
+    codigo_ejemplar: "E002",
+    fecha_solicitud: ISODate("2026-12-08T10:00:00.000Z"),
+    fecha_prestamo: null,
+    fecha_devolucion_prevista: null,
+    fecha_devolucion_real: null,
+    renovaciones: 0,
+    estado: "solicitado"
+  },
+  {
+    _id: 32,
+    id_usuario: 3,
+    id_bibliotecario: 2,
+    id_libro: 21,
+    codigo_ejemplar: "E003",
+    fecha_solicitud: null,
+    fecha_prestamo: ISODate("2026-12-06T10:00:00.000Z"),
+    fecha_devolucion_prevista: ISODate("2026-12-21T10:00:00.000Z"),
+    fecha_devolucion_real: null,
+    renovaciones: 0,
+    estado: "activo"
+  }
+])
+
+// resenas
+db.resenas.insertOne({
+    _id: 40,
+    id_usuario: 3,
+    id_libro: 20,
+    puntuacion: 5,
+    comentario: "Me gustaron las conversaciones entre Don Quijote y Sancho.",
+    fecha: ISODate("2026-11-24T10:00:00.000Z"),
+    visible: true
+  })
+
+db.usuarios.find({}, { nombre: 1, rol: 1 })
