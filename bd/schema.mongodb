@@ -1,4 +1,4 @@
-use biblioteca
+use("biblioteca")
 
 // Usuarios
 db.createCollection("usuarios", {
