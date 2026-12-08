@@ -1,18 +1,18 @@
 use("biblioteca")
 
-// usuarios
+// usuarios (password de prueba: Biblioteca123!)
 db.usuarios.insertMany([
   {
-    _id: 1,
+    _id: ObjectId("660000000000000000000001"),
     nombre: "Juan Francisco",
     apellidos: "Moñino Termenón",
     email: "juan.francisco@example.com",
-    password: "$2b$12$N9qo8uLOickgx2ZMRZoMyedZ/HNZAn4OMivt87ixrAuhID822OGCW",
+    password: "$2b$10$tzu6PkgNH.bQ60Kf9teyfeD1iXbGC7ZhPa7uu7ENo9XkYJ1po6lQS",
     dni: "00000000T",
     fecha_nacimiento: ISODate("1998-01-01T00:00:00.000Z"),
     telefono: "600000001",
     ciudad: "Calpe",
-    sexo: "sin especificar",
+    sexo: "Prefiero no decirlo",
     rol: "admin",
     num_socio: null,
     imagen_perfil: null,
@@ -21,16 +21,16 @@ db.usuarios.insertMany([
     sancionado_hasta: null
   },
   {
-    _id: 2,
+    _id: ObjectId("660000000000000000000002"),
     nombre: "Daniel",
     apellidos: "Llorens Parejo",
     email: "daniel@example.com",
-    password: "$2b$12$N9qo8uLOickgx2ZMRZoMyedZ/HNZAn4OMivt87ixrAuhID822OGCW",
+    password: "$2b$10$tzu6PkgNH.bQ60Kf9teyfeD1iXbGC7ZhPa7uu7ENo9XkYJ1po6lQS",
     dni: "00000001R",
     fecha_nacimiento: ISODate("1999-01-01T00:00:00.000Z"),
     telefono: "600000002",
     ciudad: "Calpe",
-    sexo: "sin especificar",
+    sexo: "Prefiero no decirlo",
     rol: "bibliotecario",
     num_socio: null,
     imagen_perfil: null,
@@ -39,16 +39,16 @@ db.usuarios.insertMany([
     sancionado_hasta: null
   },
   {
-    _id: 3,
+    _id: ObjectId("660000000000000000000003"),
     nombre: "Yon",
     apellidos: "Lopez Guitierrez",
     email: "yon@example.com",
-    password: "$2b$12$N9qo8uLOickgx2ZMRZoMyedZ/HNZAn4OMivt87ixrAuhID822OGCW",
+    password: "$2b$10$tzu6PkgNH.bQ60Kf9teyfeD1iXbGC7ZhPa7uu7ENo9XkYJ1po6lQS",
     dni: "00000002W",
     fecha_nacimiento: ISODate("2000-01-01T00:00:00.000Z"),
     telefono: "600000003",
     ciudad: "Calpe",
-    sexo: "sin especificar",
+    sexo: "Prefiero no decirlo",
     rol: "socio",
     num_socio: "S001",
     imagen_perfil: null,
@@ -61,13 +61,13 @@ db.usuarios.insertMany([
 // categorias
 db.categorias.insertMany([
   {
-    _id: 10,
+    _id: ObjectId("660000000000000000000010"),
     nombre: "Clásicos",
     descripcion: "Obras clásicas de la literatura",
     icono: "menu_book"
   },
   {
-    _id: 11,
+    _id: ObjectId("660000000000000000000011"),
     nombre: "Fantasía",
     descripcion: "Novelas de fantasía y aventuras",
     icono: "auto_stories"
@@ -77,13 +77,13 @@ db.categorias.insertMany([
 // libros
 db.libros.insertMany([
   {
-    _id: 20,
+    _id: ObjectId("660000000000000000000020"),
     isbn: "9788420412146",
     titulo: "Don Quijote de la Mancha",
     autores: ["Miguel de Cervantes"],
     editorial: "Edición de ejemplo",
     anio_publicacion: 2004,
-    id_categoria: 10,
+    id_categoria: ObjectId("660000000000000000000010"),
     idioma: "es",
     num_paginas: 1249,
     sinopsis: "Las aventuras de Don Quijote y Sancho Panza.",
@@ -96,13 +96,13 @@ db.libros.insertMany([
     ]
   },
   {
-    _id: 21,
+    _id: ObjectId("660000000000000000000021"),
     isbn: "9788445000656",
     titulo: "El hobbit",
     autores: ["J. R. R. Tolkien"],
     editorial: "Edición de ejemplo",
     anio_publicacion: 2012,
-    id_categoria: 11,
+    id_categoria: ObjectId("660000000000000000000011"),
     idioma: "es",
     num_paginas: 288,
     sinopsis: "Bilbo Bolsón acompaña a un grupo de enanos en una aventura.",
@@ -119,10 +119,10 @@ db.libros.insertMany([
 // prestamos
 db.prestamos.insertMany([
   {
-    _id: 30,
-    id_usuario: 3,
-    id_bibliotecario: 2,
-    id_libro: 20,
+    _id: ObjectId("660000000000000000000030"),
+    id_usuario: ObjectId("660000000000000000000003"),
+    id_bibliotecario: ObjectId("660000000000000000000002"),
+    id_libro: ObjectId("660000000000000000000020"),
     codigo_ejemplar: "E001",
     fecha_solicitud: ISODate("2026-11-07T10:00:00.000Z"),
     fecha_prestamo: ISODate("2026-11-08T10:00:00.000Z"),
@@ -132,10 +132,10 @@ db.prestamos.insertMany([
     estado: "devuelto"
   },
   {
-    _id: 31,
-    id_usuario: 3,
+    _id: ObjectId("660000000000000000000031"),
+    id_usuario: ObjectId("660000000000000000000003"),
     id_bibliotecario: null,
-    id_libro: 20,
+    id_libro: ObjectId("660000000000000000000020"),
     codigo_ejemplar: "E002",
     fecha_solicitud: ISODate("2026-12-08T10:00:00.000Z"),
     fecha_prestamo: null,
@@ -145,10 +145,10 @@ db.prestamos.insertMany([
     estado: "solicitado"
   },
   {
-    _id: 32,
-    id_usuario: 3,
-    id_bibliotecario: 2,
-    id_libro: 21,
+    _id: ObjectId("660000000000000000000032"),
+    id_usuario: ObjectId("660000000000000000000003"),
+    id_bibliotecario: ObjectId("660000000000000000000002"),
+    id_libro: ObjectId("660000000000000000000021"),
     codigo_ejemplar: "E003",
     fecha_solicitud: null,
     fecha_prestamo: ISODate("2026-12-06T10:00:00.000Z"),
@@ -161,9 +161,9 @@ db.prestamos.insertMany([
 
 // resenas
 db.resenas.insertOne({
-    _id: 40,
-    id_usuario: 3,
-    id_libro: 20,
+    _id: ObjectId("660000000000000000000040"),
+    id_usuario: ObjectId("660000000000000000000003"),
+    id_libro: ObjectId("660000000000000000000020"),
     puntuacion: 5,
     comentario: "Me gustaron las conversaciones entre Don Quijote y Sancho.",
     fecha: ISODate("2026-11-24T10:00:00.000Z"),

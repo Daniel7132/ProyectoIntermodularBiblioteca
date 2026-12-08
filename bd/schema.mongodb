@@ -8,11 +8,10 @@ db.createCollection("usuarios", {
       required: [
         "nombre", "apellidos", "email", "password",
         "dni", "fecha_nacimiento", "telefono", "ciudad",
-        "sexo", "rol", "num_socio", "imagen_perfil",
-        "fecha_alta", "activo", "sancionado_hasta"
+        "sexo", "rol", "fecha_alta", "activo"
       ],
       properties: {
-        _id: {bsonType: "int"},
+        _id: {bsonType: "objectId"},
         nombre: {bsonType: "string", minLength: 1},
         apellidos: {bsonType: "string", minLength: 1},
         email: {bsonType: "string", pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"},
@@ -42,7 +41,7 @@ db.createCollection("categorias", {
         "nombre", "descripcion", "icono"
       ],
       properties: {
-        _id: {bsonType: "int"},
+        _id: {bsonType: "objectId"},
         nombre: {bsonType: "string", minLength: 1},
         descripcion: {bsonType: "string", minLength: 1},
         icono: {bsonType: "string", minLength: 1}
@@ -59,17 +58,17 @@ db.createCollection("libros", {
       required: [
         "isbn", "titulo", "autores", "editorial",
         "anio_publicacion", "id_categoria", "idioma", "num_paginas",
-        "sinopsis", "portada", "novedad", "valoracion_media",
+        "sinopsis", "novedad", "valoracion_media",
         "ejemplares"
       ],
       properties: {
-        _id: {bsonType: "int"},
+        _id: {bsonType: "objectId"},
         isbn: {bsonType: "string", pattern: "^([0-9]{10}|[0-9]{13})$"},
         titulo: {bsonType: "string", minLength: 1},
         autores: {bsonType: "array", minItems: 1, items: {bsonType: "string", minLength: 1}},
         editorial: {bsonType: "string", minLength: 1},
         anio_publicacion: {bsonType: "int", minimum: 1},
-        id_categoria: {bsonType: "int"},
+        id_categoria: {bsonType: "objectId"},
         idioma: {bsonType: "string", minLength: 1},
         num_paginas: {bsonType: "int", minimum: 1},
         sinopsis: {bsonType: "string", minLength: 1},
@@ -100,15 +99,14 @@ db.createCollection("prestamos", {
     $jsonSchema: {
       bsonType: "object",
       required: [
-        "id_usuario", "id_bibliotecario", "id_libro", "codigo_ejemplar",
-        "fecha_solicitud", "fecha_prestamo", "fecha_devolucion_prevista", "fecha_devolucion_real",
+        "id_usuario", "id_libro", "codigo_ejemplar",
         "renovaciones", "estado"
       ],
       properties: {
-        _id: {bsonType: "int"},
-        id_usuario: {bsonType: "int"},
-        id_bibliotecario: {bsonType: ["int", "null"]},
-        id_libro: {bsonType: "int"},
+        _id: {bsonType: "objectId"},
+        id_usuario: {bsonType: "objectId"},
+        id_bibliotecario: {bsonType: ["objectId", "null"]},
+        id_libro: {bsonType: "objectId"},
         codigo_ejemplar: {bsonType: "string", minLength: 1},
         fecha_solicitud: {bsonType: ["date", "null"]},
         fecha_prestamo: {bsonType: ["date", "null"]},
@@ -131,9 +129,9 @@ db.createCollection("resenas", {
         "fecha", "visible"
       ],
       properties: {
-        _id: {bsonType: "int"},
-        id_usuario: {bsonType: "int"},
-        id_libro: {bsonType: "int"},
+        _id: {bsonType: "objectId"},
+        id_usuario: {bsonType: "objectId"},
+        id_libro: {bsonType: "objectId"},
         puntuacion: {bsonType: "int", minimum: 1, maximum: 5},
         comentario: {bsonType: "string"},
         fecha: {bsonType: "date"},
@@ -152,6 +150,7 @@ db.usuarios.createIndex(
   { unique: true, partialFilterExpression: { num_socio: { $type: "string" } } }
 )
 
+db.categorias.createIndex({ nombre: 1 }, { unique: true })
 db.libros.createIndex({ isbn: 1 }, { unique: true })
 db.libros.createIndex({ "ejemplares.codigo": 1 }, { unique: true })
 
